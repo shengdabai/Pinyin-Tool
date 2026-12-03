@@ -1,100 +1,47 @@
 # 拼音标注工具 (Pinyin Annotation Tool)
 
-> **一键为中文添加拼音标注** — 专为中文学习者、教师和双拼用户设计的桌面工具，支持系统级快捷键、繁简转换和批量文件处理。
-
 [![CI](https://github.com/shengdabai/pinyin-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/shengdabai/pinyin-tool/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-## 产品简介
+本地处理中文文本的 macOS 桌面工具。支持带声调、数字声调、无声调和首字母四种输出，也可做繁简转换和批量处理。
 
-拼音标注工具是一个 macOS 原生中文拼音标注工具，提供 GUI 界面和系统级快捷键两种使用方式。复制任意中文文本，一键转换为拼音，支持标准声调、数字声调、无声调、首字母四种输出风格。新增繁简转换和批量文件处理能力。
+## 运行桌面工具
 
-**适合谁用：**
-- 中文学习者：快速为学习材料添加拼音标注
-- 中文教师：备课时批量处理教材文件
-- 双拼用户：搜狗输入法双拼用户专属优化
-- 内容创作者：为中文内容添加拼音标注
-- 繁体中文使用者：一键繁简转换
+从包含 [pinyin_tool.py](pinyin_tool.py) 的仓库根目录运行。需要支持 Tkinter 的 Python 3，仓内 CI 使用 Python 3.11。
 
-## 功能特性
-
-- **智能拼音转换**: 使用 pypinyin 库，支持四种拼音风格
-  - 标准声调 (nǐ hǎo)、数字声调 (ni3 hao3)、无声调 (ni hao)、首字母 (nh)
-- **繁简转换**: 内置简繁双向转换，无需额外依赖
-  - 支持 opencc 库（可选安装）获得更准确的转换结果
-- **批量文件处理**: 一键处理多个文本文件，自动输出带 `_pinyin` 后缀的结果文件
-- **GUI 界面**: 基于 Tkinter 的用户友好界面，支持窗口缩放
-- **系统级快捷键**: 通过 AppleScript 实现全局快捷键，任何应用中都能调用
-- **一键复制**: 生成的拼音可直接复制到剪贴板
-
-## 快速开始
-
-### 方法一：使用启动脚本 (推荐)
-
-```bash
-cd /path/to/拼音标注工具
-./start_install.sh
-```
-
-### 方法二：手动安装
-
-```bash
-# 1. 创建虚拟环境
+```sh
+python3 -c 'import tkinter'
 python3 -m venv venv
-source venv/bin/activate
-
-# 2. 安装依赖
-pip install -r requirements.txt
-
-# 3. (可选) 安装 opencc 获得更好的繁简转换质量
-pip install opencc-python-reimplemented
-
-# 4. 运行应用
-python pinyin_tool.py
+venv/bin/python -m pip install -r requirements.txt
+venv/bin/python pinyin_tool.py
 ```
 
-### 设置快捷键 (可选)
+程序会打开一个桌面窗口。输入「你好」，选带声调的格式并点击转换，可得到 `nǐ hǎo`。点击复制才把结果写入系统剪贴板。按 [requirements.txt](requirements.txt) 安装会包含 OpenCC 兼容库。仅当其无法导入时，繁简转换退回到覆盖有限的字表。
 
-使用提供的 AppleScript 脚本设置系统级快捷键，实现"选中文字 → 按快捷键 → 自动转换拼音"的流畅体验。
+批量处理读取 UTF-8 文本，并在指定目录生成 `原文件名_pinyin.扩展名`。已有同名输出不会被覆盖，同名冲突或无法解码的文件会单独报告失败。建议先用小样本核对格式和多音字。
 
-## 定价
+## 快捷键与网页预览
 
-| 计划 | 价格 | 功能 |
-|------|------|------|
-| 免费版 | ¥0 | 完整功能：拼音转换 + 繁简转换 + 批量处理，无限制使用 |
-| 教师版 | ¥49/年 | 批量文件处理 + 自定义词典 + 导出 PDF + 优先技术支持 |
+- macOS 服务和全局快捷键是可选集成，不是桌面程序的前置条件。先读 [Automator 设置说明](docs/automator_setup.md) 和 [使用说明](docs/usage.md)。安装脚本可能打开系统界面，或引导配置辅助功能权限和快捷键。只想转换文本时，不必运行安装脚本。
+- [public/index.html](public/index.html) 是静态介绍页，不提供浏览器内拼音转换。可用以下命令做本机预览，并在同一台机器访问 `http://127.0.0.1:4173/`，停止时按 Ctrl+C：
 
-> 当前所有功能免费使用，教师版功能规划中。
+  ```sh
+  python3 -m http.server --bind 127.0.0.1 --directory public 4173
+  ```
 
-## 项目结构
+- 静态介绍页含历史功能与定价文案，其中五种样式及教师版权益不代表当前代码。当前桌面代码不检查付费账号，批量处理已包含。自定义词典和 PDF 导出仍不是现有功能。
+- [Dockerfile](Dockerfile) 构建 Python 镜像，默认入口仍是桌面程序。容器能构建不代表有可访问的网页转换服务。
 
-```
-拼音标注工具/
-├── README.md                    # 项目说明
-├── pinyin_tool.py               # 主程序 (300+ 行)
-├── test_pinyin_tool.py          # 核心 pypinyin 单元测试
-├── test_pinyin_functions.py     # 提取函数单元测试（含批量处理）
-├── start_install.sh             # 交互式安装脚本
-├── requirements.txt             # Python 依赖列表
-├── scripts/
-│   ├── pinyin_shortcut.scpt     # AppleScript 快捷键脚本
-│   └── quick_pinyin.scpt        # 快速拼音转换脚本
-├── docs/
-│   └── usage.md                 # 详细使用说明
-└── .github/
-    ├── FUNDING.yml              # 赞助配置
-    └── workflows/
-        └── ci.yml               # GitHub Actions CI
+## 离线核对
+
+按上方步骤装好依赖后，从仓库根目录运行，不启动桌面窗口：
+
+```sh
+venv/bin/python -B -m unittest -v test_pinyin_tool test_pinyin_functions test_types
 ```
 
-## 许可证
+测试用合成文本核对输出样式、繁简转换、批量输出及覆盖保护。另有 [安全回归](test_security.py)，其中原生 AppleScript 用例依赖 macOS，安装器用例使用替身。不要把单测或静态网页预览视作对桌面窗口、剪贴板或全局快捷键的实机验收。
 
-MIT License
+## 许可证与支持
 
-## 支持项目
-
-如果这个工具对你有帮助，欢迎 [赞助支持](https://github.com/sponsors/shengdabai) ☕
-
----
-
-**拼音标注工具** — 一键为中文添加拼音标注
+MIT License。欢迎 [赞助支持](https://github.com/sponsors/shengdabai)。
