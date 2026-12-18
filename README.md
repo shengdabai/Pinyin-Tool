@@ -42,6 +42,22 @@ venv/bin/python -B -m unittest -v test_pinyin_tool test_pinyin_functions test_ty
 
 测试用合成文本核对输出样式、繁简转换、批量输出及覆盖保护。另有 [安全回归](test_security.py)，其中原生 AppleScript 用例依赖 macOS，安装器用例使用替身。不要把单测或静态网页预览视作对桌面窗口、剪贴板或全局快捷键的实机验收。
 
+## 目录结构
+
+```text
+.
+├── pinyin_tool.py              # 桌面应用主入口与拼音转换逻辑
+├── pinyin_types.py             # 类型定义与常量
+├── requirements.txt            # Python 依赖清单
+├── docs/                       # Automator 设置与使用说明
+├── public/index.html           # 静态介绍页
+├── scripts/                    # AppleScript 快捷脚本
+├── test_*.py / test_service.sh # 单元测试、安全回归与服务测试
+├── *.sh / *.scpt               # 可选 macOS Automator 服务安装与诊断脚本
+├── Dockerfile                  # Python 容器镜像定义
+└── LICENSE                     # MIT 开源许可证
+```
+
 ## 许可证与支持
 
-MIT License。欢迎 [赞助支持](https://github.com/sponsors/shengdabai)。
+本项目采用 [MIT License](LICENSE) 开源。欢迎 [赞助支持](https://github.com/sponsors/shengdabai)。
