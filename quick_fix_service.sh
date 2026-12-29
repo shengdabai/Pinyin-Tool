@@ -63,7 +63,7 @@ check_existing_services() {
 test_pinyin_conversion() {
     print_title "测试拼音转换功能"
     
-    local test_text="中国北京搜狗输入法"
+    local test_text="学习中文拼音标注"
     
     print_message $BLUE "测试Python拼音转换:"
     
@@ -217,16 +217,16 @@ echo
 
 echo "📋 测试步骤:"
 echo "1. 打开任意文本编辑器（如TextEdit）"
-echo "2. 输入测试文本: 中国北京搜狗输入法双拼"
+echo "2. 输入测试文本: 学习中文拼音标注练习"
 echo "3. 选中这些文本"
 echo "4. 按快捷键 Cmd+Shift+P"
 echo "5. 选择'标准声调'格式"
-echo "6. 验证结果是否为: 中国北京搜狗输入法双拼 (zhōng guó běi jīng sōu gǒu shū rù fǎ shuāng pīn)"
+echo "6. 验证结果是否为: 学习中文拼音标注练习 (xué xí zhōng wén pīn yīn biāo zhù liàn xí)"
 echo
 
 echo "✅ 期望结果:"
-echo "   输入: 中国北京搜狗输入法双拼"
-echo "   输出: 中国北京搜狗输入法双拼 (zhōng guó běi jīng sōu gǒu shū rù fǎ shuāng pīn)"
+echo "   输入: 学习中文拼音标注练习"
+echo "   输出: 学习中文拼音标注练习 (xué xí zhōng wén pīn yīn biāo zhù liàn xí)"
 echo
 
 echo "❌ 如果不工作，请检查:"

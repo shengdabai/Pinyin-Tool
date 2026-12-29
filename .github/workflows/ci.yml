@@ -21,32 +21,30 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python dependencies
         run: |
-          pip install pypinyin pyperclip flake8
+          pip install pypinyin flake8
 
       - name: Lint
         run: |
           flake8 pinyin_tool.py test_pinyin_tool.py test_pinyin_functions.py test_types.py pinyin_types.py --count --select=E9,F63,F7,F82 --show-source --statistics
 
-      - name: Run unit tests (core)
+      - name: Run Python unit tests (headless without pyperclip)
         run: |
-          python -m unittest test_pinyin_tool.py -v
+          python -B -m unittest -v test_types test_security test_pinyin_tool test_pinyin_functions
 
-      - name: Run unit tests (functions)
+      - name: Run Web Studio unit tests
         run: |
-          python -m unittest test_pinyin_functions.py -v
-
-      - name: Run unit tests (types)
-        run: |
-          python -m unittest test_types.py -v
-
-      - name: Run security regression tests
-        run: python -m unittest test_security.py -v
+          npm test
 
       - name: Quick smoke test
         run: |
-          python -c "from pypinyin import pinyin, Style; print(pinyin('你好', style=Style.NORMAL))"
+          python -c "from pinyin_tool import convert_pinyin_text; assert convert_pinyin_text('中文', 'TONE2') == 'zho1ng we2n'"
 
   docker-build:
     runs-on: ubuntu-latest

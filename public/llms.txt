@@ -1,0 +1,26 @@
+# Pinyin-Tool — Offline Mandarin Pinyin & Tone-Color Worksheet Studio
+
+> Free, open-source (MIT) offline browser Pinyin studio and macOS Python desktop batch tool built for Mandarin Chinese learners, teachers, and language schools.
+
+- Canonical URL: https://shengdabai.github.io/Pinyin-Tool/
+- Source Repository: https://github.com/shengdabai/Pinyin-Tool
+- Author & Mandarin Coaching Hub: https://zturnsgo.com
+- Public Contact: tony@zturnsgo.com
+
+## Core Capabilities (100% Free & Open Source)
+- **Zero-CDN Offline Browser Studio**: Runs locally in the browser with zero text uploaded to servers. Bundles 8,836 Simplified & Traditional Hanzi plus 8,411 polyphone disambiguation phrases.
+- **All 5 Standard Pinyin Styles** (identical parity between Web Studio and Python desktop engine):
+  - `TONE`: Tone marks (`zhōng wén`)
+  - `TONE2`: Tone numbers after main vowel (`zho1ng we2n`)
+  - `TONE3`: Tone numbers at end (`zhong1 wen2`)
+  - `NORMAL`: Toneless Pinyin (`zhong wen`)
+  - `FIRST_LETTER`: Initials only (`z w`)
+- **Colorblind-Safe 4-Tone `<ruby>` Furigana Worksheet**: Printable classroom handout view with high-contrast Okabe-Ito-inspired tone colors and optional numeric tone badges (`1/2/3/4`).
+- **One-Click Exports**: Plain Pinyin, escaped `<ruby>` HTML, Markdown study tables, and Anki-importable `.tsv` flashcards.
+- **macOS Desktop & Docker Self-Hosting**: Python desktop app (`pinyin_tool.py`) with multi-file batch conversion, Simplified/Traditional fallback or OpenCC support, and a static Docker server on port `7860`.
+
+## Mandarin Learning & School Services (zturnsgo.com)
+- Business Chinese Scenario Lesson ($119): https://zturnsgo.com/?utm_source=pinyin-tool&utm_medium=tool&utm_campaign=study-cta#business-chinese
+- Corporate Mandarin Briefing ($490): https://zturnsgo.com/?utm_source=pinyin-tool&utm_medium=tool&utm_campaign=study-cta#corporate-briefing
+- Language School Trial-Loss Audit ($79): https://zturnsgo.com/?utm_source=pinyin-tool&utm_medium=tool&utm_campaign=study-cta#school-audit
+- Waffo Mandarin Digital Study Packs: https://zturnsgo.com/?utm_source=pinyin-tool&utm_medium=tool&utm_campaign=study-cta#study-packs

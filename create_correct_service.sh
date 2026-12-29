@@ -177,8 +177,8 @@ test_service() {
     
     echo
     print_message $CYAN "预期的服务输出格式:"
-    print_message $GREEN "输入: 中国北京"
-    print_message $GREEN "输出: 中国北京 (zhōng guó běi jīng)"
+    print_message $GREEN "输入: 你好世界"
+    print_message $GREEN "输出: 你好世界 (nǐ hǎo shì jiè)"
 }
 
 # 设置快捷键指导

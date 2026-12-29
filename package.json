@@ -1,0 +1,13 @@
+{
+  "name": "pinyin-tool",
+  "version": "2.0.0",
+  "description": "Offline Mandarin Pinyin & Tone-Color Worksheet Studio + macOS Python desktop batch tool",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/web.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
