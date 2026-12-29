@@ -1,130 +1,545 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>拼音标注工具 — 一键为中文添加拼音标注 | Pinyin Annotation Tool</title>
-  <meta name="description" content="一键为中文文本添加拼音标注。支持5种拼音风格、繁简转换、批量文件处理。macOS桌面工具，免费使用。" />
-  <meta name="keywords" content="拼音标注,拼音工具,中文学习,pinyin,中文教学,繁简转换,批量处理" />
-  <meta name="author" content="拼音标注工具" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinyin-Tool — 离线中文拼音标注、4声调配色练习纸与 Anki 导出 | Interactive Pinyin Studio</title>
+  <meta name="description" content="100% 离线浏览器中文拼音标注工作台与免费开源 macOS 桌面工具。支持 5 种拼音风格、Ruby 声调配色练习纸、多音字词组消歧、Markdown 对照表与 Anki TSV 闪卡导出。" />
+  <meta name="keywords" content="拼音标注工具,中文拼音转换,Ruby拼音练习纸,4声调配色,Anki中文闪卡,离线拼音工具,Pinyin converter,Mandarin tone colors,Ruby furigana,Anki TSV" />
+  <meta name="author" content="Tony Sheng (zturnsgo.com)" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://pinyin-tool.com/" />
+  <link rel="canonical" href="https://shengdabai.github.io/Pinyin-Tool/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="拼音标注工具 — 一键为中文添加拼音标注" />
-  <meta property="og:description" content="支持5种拼音风格、繁简转换、批量文件处理的macOS桌面工具。" />
+  <meta property="og:site_name" content="Pinyin-Tool Studio" />
+  <meta property="og:url" content="https://shengdabai.github.io/Pinyin-Tool/" />
+  <meta property="og:title" content="Pinyin-Tool — 离线中文拼音标注、4声调配色练习纸与 Anki TSV 导出" />
+  <meta property="og:description" content="零云端上传、100% 离线运行。内置 8,836 个简繁汉字与 8,411 条多音字词组，支持 5 种拼音风格、Ruby 练习纸打印与 Anki 闪卡导出。" />
   <meta property="og:locale" content="zh_CN" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="拼音标注工具 — Pinyin Annotation Tool" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pinyin-Tool — Offline Mandarin Pinyin & Tone-Color Worksheet Studio" />
+  <meta name="twitter:description" content="Zero-CDN interactive Mandarin Pinyin converter with 5 styles, colorblind-safe 4-tone Ruby worksheets, Markdown tables, and Anki TSV export." />
 
-  <!-- JSON-LD Structured Data -->
+  <!-- JSON-LD: WebApplication + FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "拼音标注工具",
-    "description": "一键为中文文本添加拼音标注，支持5种风格、繁简转换、批量文件处理",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "macOS",
-    "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "CNY", "description": "免费版" },
-      { "@type": "Offer", "price": "49", "priceCurrency": "CNY", "description": "教师版/年" }
-    ]
-  }
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Pinyin-Tool Interactive Studio",
+      "alternateName": "拼音标注工具离线工作台",
+      "url": "https://shengdabai.github.io/Pinyin-Tool/",
+      "description": "100% offline browser Pinyin converter and tone-color Ruby worksheet studio with 5 Pinyin styles, polyphone disambiguation, Markdown table export, Anki TSV flashcards, and open-source macOS desktop batch processing.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (Web Browser), macOS (Python Desktop App)",
+      "inLanguage": ["zh-CN", "en"],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free and open-source under MIT License"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Tony Sheng",
+        "url": "https://zturnsgo.com",
+        "email": "mailto:tony@zturnsgo.com"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pinyin-Tool 支持哪 5 种拼音标注风格？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "网页工作台与 Python 桌面工具均完整支持 5 种标准风格：TONE 标准声调（zhōng wén）、TONE2 元音后标调（zho1ng we2n）、TONE3 末尾数字声调（zhong1 wen2）、NORMAL 无声调（zhong wen）与 FIRST_LETTER 首字母（z w）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "文本会上传到服务器吗？断网后能否使用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。Pinyin-Tool 内置零 CDN 的本地汉字与多音字词典（覆盖 8,836 个常用简繁汉字与 8,411 条多音字词组），所有拼音转换、Ruby 排版与 Anki TSV 导出完全在浏览器本地完成，断网也能正常使用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何导出并导入 Anki 中文拼音闪卡？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "粘贴中文句子后，点击“复制 Anki TSV”或“下载 .tsv”，即可生成按句子拆分的制表符分隔文件（包含汉字、拼音、声调序列与标签），在 Anki 中选择 File -> Import 即可直接导入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4 声调配色对色觉障碍学习者友好吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "友好。配色基于高对比度色盲安全调色板（Teal / Royal Blue / Ochre / Crimson），同时保留标准声调符号并支持开启声调数字徽章（1/2/3/4），绝不单一依赖颜色传达声调信息。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "浏览器版与 macOS Python 桌面版有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两者均完全免费开源（MIT License）。浏览器工作台主打即时 Ruby 声调配色练习纸、打印与 Anki TSV 导出；macOS Python 桌面版提供多文件批量转换、OpenCC 完整繁简转换与系统快捷键 Automator 集成。"
+          }
+        }
+      ]
+    }
+  ]
   </script>
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif; line-height: 1.6; color: #1a1a2e; background: #f8f9fa; }
-    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
-    header { text-align: center; padding: 4rem 0 2rem; }
-    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #16213e; }
-    header p { font-size: 1.2rem; color: #555; }
-    .badge { display: inline-block; padding: 0.25rem 0.75rem; background: #4F46E5; color: white; border-radius: 9999px; font-size: 0.875rem; margin-bottom: 1rem; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-    .feature { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    .feature h3 { margin-bottom: 0.5rem; }
-    .pricing { background: white; padding: 2rem; border-radius: 8px; margin: 2rem 0; }
-    .pricing h2 { text-align: center; margin-bottom: 1rem; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-    .plan { border: 2px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; text-align: center; }
-    .plan.popular { border-color: #4F46E5; }
-    .plan h3 { color: #4F46E5; margin-bottom: 0.5rem; }
-    .plan .price { font-size: 2rem; font-weight: 700; }
-    footer { text-align: center; padding: 2rem 0; color: #888; }
-    code { background: #f1f5f9; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.9rem; }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./pinyin-dict.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">开源 · 免费</span>
-      <h1>拼音标注工具</h1>
-      <p>一键为中文添加拼音标注 — 专为中文学习者和教师设计</p>
-    </header>
+  <a class="skip-link" href="#main-content">跳到主内容 / Skip to main content</a>
 
-    <div class="features">
-      <div class="feature">
-        <h3>🎯 5种拼音风格</h3>
-        <p>声调标记、数字声调、无声调、首字母等，满足不同学习阶段需求</p>
-      </div>
-      <div class="feature">
-        <h3>🔄 繁简转换</h3>
-        <p>内置常用繁体-简体映射，支持繁体中文用户无缝切换</p>
-      </div>
-      <div class="feature">
-        <h3>📁 批量文件处理</h3>
-        <p>一次处理多个文本文件，教师备课效率提升10倍</p>
-      </div>
-      <div class="feature">
-        <h3>⌨️ macOS系统集成</h3>
-        <p>系统级快捷键支持，选中文本即可快速标注，支持Automator服务</p>
-      </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#studio">
+        <span class="brand-mark" aria-hidden="true">拼</span>
+        <span class="brand-text">
+          <span class="brand-name">Pinyin-Tool Studio</span>
+          <span class="brand-sub">离线中文拼音标注 · 4声调配色练习纸</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#studio">在线工作台</a>
+        <a href="#editions">Web 与桌面版</a>
+        <a href="#mandarin-coaching">商务中文与学校服务</a>
+        <a href="#faq">常见问题</a>
+        <span id="offline-badge" class="status-pill" data-offline="false" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="offline-badge-text">100% 离线词典就绪 · Offline Ready</span>
+        </span>
+      </nav>
     </div>
+  </header>
 
-    <div class="pricing">
-      <h2>定价计划</h2>
-      <div class="pricing-grid">
-        <div class="plan">
-          <h3>免费版</h3>
-          <div class="price">免费</div>
-          <ul style="text-align: left; margin-top: 1rem; list-style: none;">
-            <li>✅ 单文本拼音标注</li>
-            <li>✅ 5种拼音风格</li>
-            <li>✅ 基础繁简转换</li>
-            <li>❌ 批量文件处理</li>
-            <li>❌ 自定义词典</li>
-          </ul>
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">MIT 开源免费 · 零 CDN · 本地隐私处理</span>
+        <h1>中文拼音标注与 4 声调配色练习纸工作台</h1>
+        <p class="hero-lead">
+          专为全球中文学习者与对外汉语教师打造。内置 <strong>8,836</strong> 个常用简繁汉字与 <strong>8,411</strong> 条多音字词组，
+          完全在浏览器离线运行，一键生成 <code>&lt;ruby&gt;</code> 练习纸、5 种拼音风格、Markdown 对照表与 Anki TSV 闪卡。
+        </p>
+      </div>
+    </section>
+
+    <section id="studio" class="container" aria-labelledby="studio-heading">
+      <h2 id="studio-heading" class="visually-hidden">交互式拼音标注工作台</h2>
+
+      <div class="studio-card">
+        <!-- Interrupted Operation / Draft Recovery Banner -->
+        <div id="interrupted-state" class="banner interrupted-banner" role="status" aria-live="polite" hidden>
+          <div>
+            <strong id="interrupted-title">检测到未完成的草稿 / Interrupted Session</strong>
+            <span id="interrupted-message">已自动为您保留上次输入的文本草稿。</span>
+          </div>
+          <div class="banner-actions">
+            <button id="restore-draft-btn" type="button" class="btn btn-primary">恢复草稿 / Restore</button>
+            <button id="dismiss-draft-btn" type="button" class="btn">忽略并关闭</button>
+          </div>
         </div>
-        <div class="plan popular">
-          <h3>教师版</h3>
-          <div class="price">¥49<span style="font-size: 1rem; font-weight: normal;">/年</span></div>
-          <ul style="text-align: left; margin-top: 1rem; list-style: none;">
-            <li>✅ 全部免费功能</li>
-            <li>✅ 批量文件处理</li>
-            <li>✅ 自定义词典</li>
-            <li>✅ 导出PDF</li>
-            <li>✅ 优先支持</li>
-          </ul>
+
+        <!-- Error Banner (Draft Preserved) -->
+        <div id="error-state" class="banner error-state" role="alert" hidden>
+          <div>
+            <strong>提示 / Error：</strong>
+            <span id="error-message">输入超出限制，原始草稿已保留。</span>
+          </div>
+          <div class="banner-actions">
+            <button id="trim-limit-btn" type="button" class="btn btn-primary" hidden>截取前 50,000 字继续</button>
+            <button id="dismiss-error-btn" type="button" class="btn">关闭提示</button>
+          </div>
         </div>
+
+        <!-- Clipboard Permission Denied Fallback Panel -->
+        <div id="permission-denied-state" class="banner permission-denied-panel" role="status" aria-live="polite" hidden>
+          <div class="studio-section-head" style="width: 100%; margin-bottom: 0.25rem;">
+            <strong>剪贴板权限被拒绝（Permission Denied）— 请手动复制</strong>
+            <button id="dismiss-permission-btn" type="button" class="btn">关闭</button>
+          </div>
+          <p style="margin: 0; font-size: 0.88rem;">
+            当前浏览器限制了自动写入剪贴板。请点击下方“全选文本”，再按 <code>⌘C</code>（macOS）或 <code>Ctrl+C</code>（Windows/Linux）手动复制：
+          </p>
+          <textarea id="manual-copy-box" class="manual-copy-box" readonly aria-label="手动复制内容框"></textarea>
+          <div class="banner-actions">
+            <button id="select-manual-copy-btn" type="button" class="btn btn-primary">全选文本 / Select All</button>
+          </div>
+        </div>
+
+        <!-- Input Header & Counters -->
+        <div class="studio-section-head">
+          <label for="source-input" class="studio-label">输入或粘贴中文文本（支持简体、繁体与中英混排）</label>
+          <div class="meta-row">
+            <span id="ime-indicator" class="ime-indicator" hidden>输入法组字中 / IME Composing…</span>
+            <span id="char-counter">0 / 50,000 字</span>
+          </div>
+        </div>
+
+        <!-- 1-Click Quick Samples -->
+        <div class="sample-bar" aria-label="快速示例文本">
+          <span class="sample-label">快速示例：</span>
+          <button type="button" class="btn btn-chip" data-sample="hsk">HSK 日常对话</button>
+          <button type="button" class="btn btn-chip" data-sample="business">商务中文汇报</button>
+          <button type="button" class="btn btn-chip" data-sample="polyphone">多音字消歧</button>
+          <button type="button" class="btn btn-chip" data-sample="partial">中英混排 + 生僻字</button>
+          <button type="button" class="btn btn-chip" data-sample="traditional">繁体中文练习</button>
+        </div>
+
+        <textarea
+          id="source-input"
+          class="source-textarea"
+          rows="5"
+          placeholder="在此输入或粘贴中文，例如：学习中文拼音标注练习。银行和音乐里的多音字会自动识别。按 ⌘/Ctrl + Enter 立即刷新标注…"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="input-tools">
+          <div class="tool-group">
+            <button id="to-simplified-btn" type="button" class="btn" disabled aria-disabled="true">繁 → 简</button>
+            <button id="to-traditional-btn" type="button" class="btn" disabled aria-disabled="true">简 → 繁</button>
+            <button id="clear-btn" type="button" class="btn btn-danger" disabled aria-disabled="true">清空内容</button>
+            <button id="undo-clear-btn" type="button" class="btn" hidden>撤销清空 / Undo</button>
+          </div>
+          <div class="tool-group">
+            <button id="cancel-btn" type="button" class="btn btn-danger" data-action="cancel" hidden>取消处理 / Cancel</button>
+          </div>
+        </div>
+
+        <!-- 5 Pinyin Styles + View Mode + Tone Controls -->
+        <div class="controls-panel">
+          <fieldset class="control-fieldset">
+            <legend class="control-legend">1. 拼音风格（5 种标准风格，与 Python 桌面版完全一致）</legend>
+            <div class="segmented-group" role="radiogroup" aria-label="拼音风格选择">
+              <button type="button" class="seg-btn" role="radio" data-style="TONE" aria-checked="true">
+                标准声调 <small>zhōng wén</small>
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-style="TONE2" aria-checked="false">
+                元音后标调 <small>zho1ng we2n</small>
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-style="TONE3" aria-checked="false">
+                末尾数字调 <small>zhong1 wen2</small>
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-style="NORMAL" aria-checked="false">
+                无声调 <small>zhong wen</small>
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-style="FIRST_LETTER" aria-checked="false">
+                首字母 <small>z w</small>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-fieldset">
+            <legend class="control-legend">2. 展示与导出视图</legend>
+            <div class="segmented-group" role="radiogroup" aria-label="输出视图模式">
+              <button type="button" class="seg-btn" role="radio" data-view="ruby" aria-checked="true">
+                Ruby 标注练习纸
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-view="plain" aria-checked="false">
+                纯拼音文本
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-view="markdown" aria-checked="false">
+                Markdown 对照表
+              </button>
+              <button type="button" class="seg-btn" role="radio" data-view="anki" aria-checked="false">
+                Anki TSV 闪卡
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="toggle-row">
+            <label class="toggle-label">
+              <input id="toggle-tone-colors" type="checkbox" checked />
+              <span>启用 4 声调配色（色盲安全高对比）</span>
+            </label>
+            <label class="toggle-label">
+              <input id="toggle-tone-badges" type="checkbox" />
+              <span>显示声调数字徽章（1/2/3/4）</span>
+            </label>
+            <label class="toggle-label">
+              <input id="toggle-keep-punct" type="checkbox" checked />
+              <span>纯拼音保留标点与英文</span>
+            </label>
+          </div>
+
+          <div class="tone-legend" aria-label="四声配色图例">
+            <span class="tone-legend-title">声调图例：</span>
+            <span class="tone-chip tone-chip-1">1声 阴平 ā</span>
+            <span class="tone-chip tone-chip-2">2声 阳平 á</span>
+            <span class="tone-chip tone-chip-3">3声 上声 ǎ</span>
+            <span class="tone-chip tone-chip-4">4声 去声 à</span>
+            <span class="tone-chip tone-chip-0">轻声 a</span>
+          </div>
+        </div>
+
+        <!-- Copy / Export / Print Actions -->
+        <div class="export-bar">
+          <div class="tool-group">
+            <button id="copy-plain-btn" type="button" class="btn btn-primary" disabled aria-disabled="true">复制纯拼音</button>
+            <button id="copy-ruby-btn" type="button" class="btn" disabled aria-disabled="true">复制 Ruby HTML</button>
+            <button id="copy-md-btn" type="button" class="btn" disabled aria-disabled="true">复制 Markdown 表格</button>
+            <button id="copy-anki-btn" type="button" class="btn" disabled aria-disabled="true">复制 Anki TSV</button>
+            <button id="download-anki-btn" type="button" class="btn" disabled aria-disabled="true">下载 .tsv</button>
+            <button id="print-btn" type="button" class="btn" disabled aria-disabled="true">打印练习纸</button>
+          </div>
+          <span id="live-feedback" class="live-feedback" role="status" aria-live="polite"></span>
+        </div>
+
+        <p id="disabled-reason" class="disabled-reason">
+          当前输入框为空：输入或选择一个示例文本后，即可启用复制、Anki TSV 导出与练习纸打印。
+        </p>
+
+        <!-- Loading State (Large Text Async Processing) -->
+        <div id="loading-state" class="loading-state" aria-busy="false" hidden>
+          <div class="loading-meta">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="loading-text">正在分段标注长文本，请稍候…</span>
+          </div>
+          <button id="loading-cancel-btn" type="button" class="btn btn-danger" data-action="cancel">取消处理 / Cancel</button>
+        </div>
+
+        <!-- Partial Coverage Banner (Unmapped CJK / Mixed EN+CJK) -->
+        <div id="partial-state" class="banner partial-notice" role="status" aria-live="polite" hidden>
+          <div>
+            <strong>部分标注说明（Partial）：</strong>
+            <span id="partial-message"></span>
+            <span id="unmapped-chars-list" class="unmapped-list"></span>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <section id="empty-state" class="empty-state" aria-label="空状态引导">
+          <h2>还没有输入中文文本</h2>
+          <p>
+            在上方输入框粘贴任意中文课文、商务邮件或演讲稿，或点击下方任一示例立即体验 4 声调配色 Ruby 练习纸与 Anki 导出。
+          </p>
+          <div class="empty-samples">
+            <button type="button" class="btn btn-primary" data-sample="business">加载商务中文示例</button>
+            <button type="button" class="btn" data-sample="polyphone">测试多音字消歧</button>
+            <button type="button" class="btn" data-sample="partial">体验中英混排与生僻字提示</button>
+          </div>
+        </section>
+
+        <!-- Populated Output Stage -->
+        <section id="output-stage" class="output-stage" aria-label="拼音标注结果" hidden>
+          <div id="output-stats" class="output-stats"></div>
+
+          <!-- HTML5 Template cloned by app.js without markup string injection -->
+          <template id="renderItem">
+            <span class="ruby-token">
+              <ruby>
+                <span class="hanzi-char"></span>
+                <rp>(</rp>
+                <rt>
+                  <span class="pinyin-text"></span>
+                  <span class="tone-badge-num" aria-hidden="true"></span>
+                </rt>
+                <rp>)</rp>
+              </ruby>
+            </span>
+          </template>
+
+          <div
+            id="ruby-worksheet"
+            class="ruby-worksheet"
+            data-tone-colors="true"
+            data-tone-badges="false"
+            aria-label="Ruby 拼音标注练习纸"
+          ></div>
+
+          <pre id="text-preview" class="text-preview" hidden></pre>
+
+          <!-- Pagination Controls for Large Data -->
+          <nav id="pagination-controls" class="pagination-bar" aria-label="长文本分页控制" hidden>
+            <div class="tool-group">
+              <button id="page-prev-btn" type="button" class="btn">上一页</button>
+              <span id="page-indicator">第 1 / 1 页</span>
+              <button id="page-next-btn" type="button" class="btn">下一页</button>
+            </div>
+            <div class="tool-group">
+              <label for="page-size-select" id="page-size-label">每页显示：</label>
+              <select id="page-size-select" class="pagination-select">
+                <option value="120">120 项 / 页</option>
+                <option value="240" selected>240 项 / 页</option>
+                <option value="480">480 项 / 页</option>
+              </select>
+            </div>
+          </nav>
+        </section>
+      </div>
+    </section>
+
+    <!-- Authentic Free Open-Source Web vs Desktop Comparison -->
+    <section id="editions" class="container content-section" aria-labelledby="editions-heading">
+      <h2 id="editions-heading" class="section-title">完全免费开源：浏览器工作台 + macOS 桌面批量工具</h2>
+      <p class="section-sub">
+        Pinyin-Tool 采用 MIT 许可证开源，无隐藏付费墙、无云端文本收集。您可以直接在本页离线使用，也可以拉取仓库在本地批量处理整个教案文件夹。
+      </p>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-badge">免费 · 浏览器零安装</span>
+          <h3>离线 Web 练习纸工作台（当前页）</h3>
+          <p>打开即用，内置 8,836 汉字与 8,411 条多音字词组，适合日常备课、制卡与打印。</p>
+          <ul>
+            <li>5 种拼音风格即时切换（TONE / TONE2 / TONE3 / NORMAL / FIRST_LETTER）</li>
+            <li>色盲安全 4 声调配色 <code>&lt;ruby&gt;</code> 练习纸与一键打印</li>
+            <li>复制 Ruby HTML、Markdown 对照表与 Anki TSV 闪卡下载</li>
+            <li>50,000 字长文本分段防卡顿 + 草稿本地自动恢复</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="card-badge">免费 · MIT 开源桌面版</span>
+          <h3>macOS Python 桌面应用与批量处理</h3>
+          <p>基于完整 <code>pypinyin</code>（41,000+ 字库）与可选 OpenCC，适合大批量教案与系统快捷键集成。</p>
+          <ul>
+            <li>与网页端完全一致的 5 种拼音风格</li>
+            <li>多文件批量转换（内置防覆盖与符号链接保护）</li>
+            <li>可选 macOS Automator 服务与系统快捷键集成</li>
+            <li>提供标准 Docker 镜像，一条命令自托管本网页工作台</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cli-box">
+        <strong>本地运行桌面版 / 自托管 Web 工作台：</strong>
+        <pre><code>git clone https://github.com/shengdabai/Pinyin-Tool.git
+cd Pinyin-Tool
+python3 -m venv venv &amp;&amp; venv/bin/python -m pip install -r requirements.txt
+venv/bin/python pinyin_tool.py
+# 或使用 Docker 启动本工作台（端口 7860）：
+docker build -t pinyin-tool . &amp;&amp; docker run -p 7860:7860 pinyin-tool</code></pre>
+      </div>
+    </section>
+
+    <!-- Authentic zturnsgo.com Conversion Funnel -->
+    <section id="mandarin-coaching" class="container content-section" aria-labelledby="coaching-heading">
+      <h2 id="coaching-heading" class="section-title">进阶中文教学与商务沟通服务（zturnsgo.com）</h2>
+      <p class="section-sub">
+        如果除了拼音标注工具，您还需要高管实战场景辅导、团队中文简报，或对外汉语学校试听转化诊断，可以直接通过以下专业服务推进。
+      </p>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-badge">1 对 1 实战</span>
+          <h3>Business Chinese Scenario Lesson</h3>
+          <div class="card-price">$119</div>
+          <p>围绕真实商务会议、汇报与客户谈判定制 1 节高强度场景演练，精准纠正声调与专业表达。</p>
+          <div class="card-cta">
+            <a
+              class="btn btn-primary"
+              href="https://zturnsgo.com/?utm_source=pinyin-tool&amp;utm_medium=tool&amp;utm_campaign=study-cta#business-chinese"
+              target="_blank"
+              rel="noopener noreferrer"
+            >预约场景课程 →</a>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <span class="card-badge">企业团队</span>
+          <h3>Corporate Mandarin Briefing</h3>
+          <div class="card-price">$490</div>
+          <p>面向跨国团队的中文业务简报与关键术语校准工作坊，附带可直接打印的拼音对照材料。</p>
+          <div class="card-cta">
+            <a
+              class="btn btn-primary"
+              href="https://zturnsgo.com/?utm_source=pinyin-tool&amp;utm_medium=tool&amp;utm_campaign=study-cta#corporate-briefing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >了解企业简报 →</a>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <span class="card-badge">中文学校增长</span>
+          <h3>Language School Trial-Loss Audit</h3>
+          <div class="card-price">$79</div>
+          <p>系统诊断对外汉语学校试听课流失原因，优化首课练习纸、声调入门节奏与课后复习包。</p>
+          <div class="card-cta">
+            <a
+              class="btn btn-primary"
+              href="https://zturnsgo.com/?utm_source=pinyin-tool&amp;utm_medium=tool&amp;utm_campaign=study-cta#school-audit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >申请试听诊断 →</a>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <span class="card-badge">自学资料包</span>
+          <h3>Waffo Mandarin Digital Study Packs</h3>
+          <div class="card-price">Digital Packs</div>
+          <p>精选高频声调训练读本、可打印 Ruby 练习册与配套 Anki 闪卡包，下载即练。</p>
+          <div class="card-cta">
+            <a
+              class="btn"
+              href="https://zturnsgo.com/?utm_source=pinyin-tool&amp;utm_medium=tool&amp;utm_campaign=study-cta#study-packs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >浏览学习资料包 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Section (matches FAQPage JSON-LD) -->
+    <section id="faq" class="container content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-title">常见问题（FAQ）</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Pinyin-Tool 支持哪 5 种拼音标注风格？</summary>
+          <p>网页工作台与 Python 桌面工具均完整支持 5 种标准风格：<code>TONE</code> 标准声调（zhōng wén）、<code>TONE2</code> 元音后标调（zho1ng we2n）、<code>TONE3</code> 末尾数字声调（zhong1 wen2）、<code>NORMAL</code> 无声调（zhong wen）与 <code>FIRST_LETTER</code> 首字母（z w）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>文本会上传到服务器吗？断网后能否使用？</summary>
+          <p>不会。本工具无任何外部 CDN 依赖，所有转换均通过内置离线词典（8,836 汉字 + 8,411 条多音字词组）在您的浏览器本地执行，断网环境仍可完整标注、导出与打印。</p>
+        </details>
+        <details class="faq-item">
+          <summary>如何导出并导入 Anki 中文拼音闪卡？</summary>
+          <p>在输入框粘贴课文或例句后，点击“复制 Anki TSV”或“下载 .tsv”，即可生成按句拆分的制表符分隔文本（含汉字、拼音、声调序列与 <code>pinyin-tool</code> 标签），直接在 Anki 中导入即可。</p>
+        </details>
+        <details class="faq-item">
+          <summary>4 声调配色对色觉障碍学习者友好吗？</summary>
+          <p>友好。声调配色采用高对比度色盲安全调色板（Teal / Royal Blue / Ochre / Crimson），并同时提供声调符号与可选的 1/2/3/4 数字徽章，不单一依赖色彩传达声调。</p>
+        </details>
+        <details class="faq-item">
+          <summary>遇到极生僻汉字（离线词典外）会怎样处理？</summary>
+          <p>系统会在结果上方显示“部分标注说明”，清晰列出离线词典外的极生僻字并在练习纸中用虚线徽章原样保留，绝不静默丢字。若需 41,000+ 全量生僻字库，可使用仓库内的 Python 桌面版。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Pinyin-Tool</strong> · MIT Open-Source License · Built by Tony Sheng for Mandarin learners &amp; teachers worldwide.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/shengdabai/Pinyin-Tool" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+        <a href="https://zturnsgo.com/?utm_source=pinyin-tool&amp;utm_medium=tool&amp;utm_campaign=study-cta" target="_blank" rel="noopener noreferrer">zturnsgo.com</a>
+        <a href="mailto:tony@zturnsgo.com">tony@zturnsgo.com</a>
+        <a href="./llms.txt">llms.txt</a>
       </div>
     </div>
-
-    <div style="text-align: center; margin: 2rem 0;">
-      <h2>快速开始</h2>
-      <code>git clone https://github.com/shengdabai/pinyin-tool.git</code>
-      <br><br>
-      <code>cd pinyin-tool && pip install -r requirements.txt</code>
-      <br><br>
-      <code>python pinyin_tool.py</code>
-    </div>
-
-    <footer>
-      <p>开源项目 · MIT License · <a href="https://github.com/shengdabai/pinyin-tool">GitHub</a></p>
-    </footer>
-  </div>
+  </footer>
 </body>
 </html>

@@ -4,7 +4,12 @@ import unittest
 import os
 import tempfile
 from unittest.mock import patch
-from pinyin_tool import convert_pinyin_text, batch_convert_files, convert_to_simplified
+from pinyin_tool import (
+    convert_pinyin_text,
+    batch_convert_files,
+    convert_to_simplified,
+    convert_to_traditional,
+)
 
 
 class TestConvertPinyinText(unittest.TestCase):
@@ -12,14 +17,17 @@ class TestConvertPinyinText(unittest.TestCase):
 
     def test_tone_style(self):
         result = convert_pinyin_text('你好', 'TONE')
-        # TONE = tone-mark diacritics (UI label: 标准声调 zhōng guó), so the
+        # TONE = tone-mark diacritics (UI label: 标准声调 zhōng wén), so the
         # expected output is 'nǐ hǎo', not the toneless 'ni hao'.
         self.assertEqual(result, 'nǐ hǎo')
 
+    def test_tone2_style(self):
+        result = convert_pinyin_text('中文', 'TONE2')
+        self.assertEqual(result, 'zho1ng we2n')
+
     def test_tone3_style(self):
-        result = convert_pinyin_text('你好', 'TONE3')
-        self.assertIn('ni3', result)
-        self.assertIn('hao3', result)
+        result = convert_pinyin_text('中文', 'TONE3')
+        self.assertEqual(result, 'zhong1 wen2')
 
     def test_normal_style(self):
         result = convert_pinyin_text('你好', 'NORMAL')
@@ -44,6 +52,17 @@ class TestConvertPinyinText(unittest.TestCase):
     def test_simplified_fallback_converts_each_character(self):
         with patch.dict('sys.modules', {'opencc': None}):
             self.assertEqual(convert_to_simplified('繁體轉換與學習'), '繁体转换与学习')
+
+    def test_traditional_fallback_converts_each_character(self):
+        with patch.dict('sys.modules', {'opencc': None}):
+            self.assertEqual(convert_to_traditional('学习中文'), '學習中文')
+
+    def test_headless_import_without_tk_or_pyperclip(self):
+        import importlib
+        import pinyin_tool
+        with patch.dict('sys.modules', {'pyperclip': None, 'tkinter': None}):
+            reloaded = importlib.reload(pinyin_tool)
+            self.assertEqual(reloaded.convert_pinyin_text('中文', 'TONE2'), 'zho1ng we2n')
 
 
 class TestBatchConvertFiles(unittest.TestCase):

@@ -4,11 +4,11 @@ from typing import List, Dict, Optional, Tuple
 
 # Pinyin styles supported by pypinyin
 PIYIN_STYLES = {
-    'TONE': 'Tone marks (nǐ hǎo)',
-    'TONE2': 'Tone numbers after vowels (ni3 hao3)',
-    'TONE3': 'Tone numbers at end (ni3 hao3)',
-    'NORMAL': 'No tone marks (ni hao)',
-    'FIRST_LETTER': 'Initials only (n h)',
+    'TONE': 'Tone marks (zhōng wén)',
+    'TONE2': 'Tone numbers after vowels (zho1ng we2n)',
+    'TONE3': 'Tone numbers at end (zhong1 wen2)',
+    'NORMAL': 'No tone marks (zhong wen)',
+    'FIRST_LETTER': 'Initials only (z w)',
 }
 
 # Simplified-Traditional mapping (common characters)

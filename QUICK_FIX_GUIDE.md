@@ -119,8 +119,8 @@ pip3 install pypinyin
 
 ### 测试文本建议：
 ```
-测试文本: 中国北京搜狗输入法双拼
-预期结果: zhōng guó běi jīng sōu gǒu shū rù fǎ shuāng pīn
+测试文本: 学习中文拼音标注练习
+预期结果: xué xí zhōng wén pīn yīn biāo zhù liàn xí
 ```
 
 ### 测试步骤：

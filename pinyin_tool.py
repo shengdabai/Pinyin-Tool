@@ -3,15 +3,34 @@
 """
 拼音标注工具 - 主程序
 为中文文本自动生成带声调的拼音标注
-特别适合搜狗输入法双拼用户使用
+适用于全球中文学习者、教师及需要离线拼音标注的桌面用户
 """
 
-import tkinter as tk
-from tkinter import ttk, scrolledtext, messagebox, filedialog
-import pyperclip
 from pypinyin import pinyin, lazy_pinyin, Style
 import sys
 import os
+
+
+def _load_tk():
+    """Lazy-import tkinter modules so pure conversion functions work headless."""
+    import tkinter as tk
+    from tkinter import ttk, scrolledtext, messagebox, filedialog
+    return tk, ttk, scrolledtext, messagebox, filedialog
+
+
+def _copy_to_clipboard(text: str, root=None) -> None:
+    """Copy text via pyperclip if available, falling back to Tk clipboard."""
+    try:
+        import pyperclip
+        pyperclip.copy(text)
+        return
+    except ImportError:
+        if root is not None:
+            root.clipboard_clear()
+            root.clipboard_append(text)
+            root.update()
+            return
+        raise RuntimeError("未安装 pyperclip 库，请运行: pip install pyperclip")
 
 # === Pure functions extracted for testability ===
 
@@ -19,6 +38,7 @@ def convert_pinyin_text(text: str, style_name: str) -> str:
     """Convert Chinese text to pinyin with the specified style."""
     style_map = {
         "TONE": Style.TONE,
+        "TONE2": Style.TONE2,
         "TONE3": Style.TONE3,
         "NORMAL": Style.NORMAL,
         "FIRST_LETTER": Style.FIRST_LETTER,
@@ -63,7 +83,7 @@ def convert_to_simplified(text: str) -> str:
     except ImportError:
         # Fallback: simple mapping for common traditional chars
         simple_map = {
-            '國': '国', '國': '国', '為': '为', '學': '学', '習': '习',
+            '國': '国', '為': '为', '學': '学', '習': '习',
             '電': '电', '腦': '脑', '漢': '汉', '語': '语', '體': '体',
             '簡': '简', '轉': '转', '換': '换', '麼': '么',
             '們': '们', '這': '这', '個': '个', '會': '会', '來': '来',
@@ -121,6 +141,12 @@ class PinyinTool:
         Args:
             root: tkinter根窗口对象
         """
+        tk, ttk, scrolledtext, messagebox, filedialog = _load_tk()
+        self.tk = tk
+        self.ttk = ttk
+        self.scrolledtext = scrolledtext
+        self.messagebox = messagebox
+        self.filedialog = filedialog
         self.root = root
         self.setup_window()
         self.create_widgets()
@@ -148,6 +174,10 @@ class PinyinTool:
 
     def create_widgets(self):
         """创建界面组件"""
+        tk = self.tk
+        ttk = self.ttk
+        scrolledtext = self.scrolledtext
+
         # Main frame
         main_frame = ttk.Frame(self.root, padding="10")
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
@@ -179,12 +209,13 @@ class PinyinTool:
 
         self.style_var = tk.StringVar(value="TONE")
 
-        # Style options
+        # Style options (all 5 pypinyin styles)
         styles = [
-            ("标准声调 (zhōng guó)", "TONE"),
-            ("数字声调 (zhong1 guo2)", "TONE3"),
-            ("无声调 (zhong guo)", "NORMAL"),
-            ("首字母 (z g)", "FIRST_LETTER")
+            ("标准声调 (zhōng wén)", "TONE"),
+            ("元音后数字声调 (zho1ng we2n)", "TONE2"),
+            ("末尾数字声调 (zhong1 wen2)", "TONE3"),
+            ("无声调 (zhong wen)", "NORMAL"),
+            ("首字母 (z w)", "FIRST_LETTER"),
         ]
 
         for i, (text, value) in enumerate(styles):
@@ -231,7 +262,7 @@ class PinyinTool:
                                relief=tk.SUNKEN, anchor=tk.W)
         status_bar.grid(row=7, column=0, columnspan=3, sticky=(tk.W, tk.E), pady=(10, 0))
 
-        # Bind Enter key to convert
+        # Bind Command+Return to convert
         self.root.bind('<Command-Return>', lambda e: self.convert_pinyin())
 
     def convert_pinyin(self):
@@ -239,6 +270,8 @@ class PinyinTool:
         转换中文文本为拼音
         根据用户选择的风格生成相应的拼音标注
         """
+        tk = self.tk
+        messagebox = self.messagebox
         try:
             # Get input text
             text = self.input_text.get("1.0", tk.END).strip()
@@ -273,13 +306,15 @@ class PinyinTool:
         """
         复制拼音结果到剪贴板
         """
+        tk = self.tk
+        messagebox = self.messagebox
         try:
             result = self.output_text.get("1.0", tk.END).strip()
             if not result:
                 messagebox.showwarning("警告", "没有可复制的内容")
                 return
 
-            pyperclip.copy(result)
+            _copy_to_clipboard(result, self.root)
             self.status_var.set("已复制到剪贴板")
             messagebox.showinfo("成功", "拼音结果已复制到剪贴板")
 
@@ -288,6 +323,8 @@ class PinyinTool:
 
     def to_simplified(self):
         """将输入文本转换为简体"""
+        tk = self.tk
+        messagebox = self.messagebox
         try:
             text = self.input_text.get("1.0", tk.END).strip()
             if not text:
@@ -302,6 +339,8 @@ class PinyinTool:
 
     def to_traditional(self):
         """将输入文本转换为繁体"""
+        tk = self.tk
+        messagebox = self.messagebox
         try:
             text = self.input_text.get("1.0", tk.END).strip()
             if not text:
@@ -316,6 +355,8 @@ class PinyinTool:
 
     def batch_process(self):
         """批量处理文件"""
+        messagebox = self.messagebox
+        filedialog = self.filedialog
         try:
             file_paths = filedialog.askopenfilenames(
                 title="选择要处理的文本文件",
@@ -354,6 +395,7 @@ class PinyinTool:
         """
         清空所有文本内容
         """
+        tk = self.tk
         self.input_text.delete("1.0", tk.END)
         self.output_text.config(state=tk.NORMAL)
         self.output_text.delete("1.0", tk.END)
@@ -365,7 +407,7 @@ def main():
     """主函数"""
     try:
         # Check if pypinyin is installed
-        import pypinyin
+        import pypinyin  # noqa: F401
     except ImportError:
         print("错误: 未安装 pypinyin 库")
         print("请运行: pip install pypinyin")
@@ -373,10 +415,15 @@ def main():
 
     try:
         # Check if pyperclip is installed
-        import pyperclip
+        import pyperclip  # noqa: F401
     except ImportError:
-        print("警告: 未安装 pyperclip 库，复制功能将不可用")
-        print("建议运行: pip install pyperclip")
+        print("警告: 未安装 pyperclip 库，将使用 Tkinter 剪贴板回退")
+
+    try:
+        tk, _, _, _, _ = _load_tk()
+    except ImportError:
+        print("错误: 当前 Python 环境未启用 tkinter GUI 支持")
+        sys.exit(1)
 
     # Create and run the application
     root = tk.Tk()

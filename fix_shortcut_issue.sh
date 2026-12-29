@@ -126,7 +126,7 @@ echo
 
 print_message $YELLOW "测试方法 1: 快捷键测试"
 print_message $BLUE "1. 打开任意文本编辑器（如TextEdit）"
-print_message $BLUE "2. 输入测试文本: 中国北京搜狗输入法"
+print_message $BLUE "2. 输入测试文本: 学习中文拼音标注"
 print_message $BLUE "3. 选中这些文字"
 print_message $BLUE "4. 按 Cmd+Shift+P"
 print_message $BLUE "5. 选择拼音格式"

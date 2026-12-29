@@ -186,8 +186,8 @@ interactive_shortcut_test() {
     
     echo
     print_message $CYAN "建议测试文本:"
-    print_message $GREEN "测试文本: 中国北京搜狗输入法双拼"
-    print_message $GREEN "预期结果: zhōng guó běi jīng sōu gǒu shū rù fǎ shuāng pīn"
+    print_message $GREEN "测试文本: 学习中文拼音标注练习"
+    print_message $GREEN "预期结果: xué xí zhōng wén pīn yīn biāo zhù liàn xí"
     
     echo
     read -p "请完成上述测试后按回车键继续..."
